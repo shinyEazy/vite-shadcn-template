@@ -44,7 +44,7 @@ npm run preview    # Preview the production build
 ## Project structure
 
 ```text
-Vite-shadcn-template/
+vite-shadcn-template/
 ├── public/                 # Static assets served directly by Vite
 ├── src/                    # Application source code
 │   ├── app/                # App composition layer
@@ -102,6 +102,54 @@ The template uses these aliases in `components.json`:
 ```
 
 Use `@/shared/lib/utils` for shared utilities such as `cn`, and keep generated UI primitives in `src/components/ui/`.
+
+## Installing shadcn/ui components
+
+Run the shadcn CLI from the project root:
+
+```bash
+npx shadcn@latest add card
+```
+
+Install multiple components at once:
+
+```bash
+npx shadcn@latest add card input label form
+```
+
+New primitives are generated into `src/components/ui/` using the aliases in `components.json`.
+
+Example usage after installing `card`:
+
+```tsx
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
+
+export function ExampleCard() {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Hello shadcn</CardTitle>
+      </CardHeader>
+      <CardContent>This card was added with shadcn/ui.</CardContent>
+    </Card>
+  )
+}
+```
+
+If the CLI asks about overwriting files, only accept when you intentionally want to replace the existing component.
+
+After adding components, validate the project:
+
+```bash
+npm run typecheck
+npm run lint
+npm run build
+```
 
 ## Creating a new project from this template
 
