@@ -1,11 +1,19 @@
-import { Routes, Route, Navigate } from "react-router-dom"
-import { UploadPage } from "@/pages/UploadPage"
+import { Button } from "@/components/ui/button"
 
 export function App() {
   return (
-    <Routes>
-      <Route path="/step/:step" element={<UploadPage />} />
-      <Route path="*" element={<Navigate to="/step/1" replace />} />
-    </Routes>
+    <div className="flex min-h-svh p-6">
+      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
+        <div>
+          <h1 className="font-medium">Project ready!</h1>
+          <p>You may now add components and start building.</p>
+          <p>We&apos;ve already added the button component for you.</p>
+          <Button className="mt-2">Button</Button>
+        </div>
+        <div className="text-muted-foreground font-mono text-xs">
+          (Press <kbd>d</kbd> to toggle dark mode)
+        </div>
+      </div>
+    </div>
   )
 }
